@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URLShield Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body>
+<div class="shell">
+<aside><div class="logo"><i>🛡</i>URLShield</div>
+ <nav><a class="on" data-v="dash" onclick="show('dash')">📊 &nbsp;Dashboard</a><a data-v="hist" onclick="show('hist')">🕘 &nbsp;Scan history</a></nav>
+ <div class="me"><b id="uname"></b><small id="uemail"></small><button onclick="logout()">Log out</button></div></aside>
+<main>
+ <div class="top"><div><h1 id="h1">Security Dashboard</h1><p id="hp">Scan any link and review your threat analytics.</p></div></div>
+ <section class="card scanbox noprint"><h2>Scan a URL</h2><p>Websites, shortened links, download links, IP addresses — paste anything.</p>
+  <div class="scanrow"><input id="url" class="mono" placeholder="https://example.com/login?verify=account" onkeydown="if(event.key==='Enter')doScan()">
+  <button class="btn red" id="sb" onclick="doScan()">Scan now</button></div><div class="err" id="serr" style="color:#ffb3ba"></div></section>
+ <div id="mnote"></div>
+ <div id="report"></div>
+ <section id="v-dash">
+  <div class="kpis">
+   <div class="card kpi"><span>Total scans</span><b id="k1">0</b></div>
+   <div class="card kpi" style="--c:var(--safe)"><span>Safe</span><b id="k2">0</b></div>
+   <div class="card kpi" style="--c:var(--warn)"><span>Suspicious</span><b id="k3">0</b></div>
+   <div class="card kpi" style="--c:var(--bad)"><span>Dangerous</span><b id="k4">0</b></div></div>
+  <div class="grid g3">
+   <div class="card"><h3>Verdict distribution</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+   <div class="card"><h3>Safety score — recent scans <span class="mono" id="avg" style="color:var(--mute)"></span></h3><div class="cv"><canvas id="c2"></canvas></div></div>
+   <div class="card"><h3>Threat categories</h3><div class="cv"><canvas id="c3"></canvas></div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Latest scans</h3><div id="recent"></div></div>
+ </section>
+ <section id="v-hist" class="hide"><div class="card"><h3>All scans <button class="btn ghost" style="padding:7px 14px" onclick="location='/api/history.csv?token='+localStorage.token">⬇ Export CSV</button></h3><div id="histT"></div></div></section>
+</main></div>
+<script src="/static/app.js"></script></body></html>
